@@ -1,0 +1,207 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Esteban-Vistro Christmas Party 2026 · Lucky Card</title><style>
+*{box-sizing:border-box}body{margin:0;background:#05271e;color:#fff;font-family:system-ui,sans-serif}#game{max-width:1500px;margin:auto;min-height:100dvh;padding:clamp(12px,3vw,36px);background:radial-gradient(ellipse at center,#216849,#062b21);text-align:center;border-radius:16px;container-type:inline-size}#game.special{background:radial-gradient(ellipse at center,#76531f,#241a13)}.top,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.top{border-bottom:1px solid #ffffff33;padding-bottom:12px}.brand{font-weight:900;letter-spacing:2px;color:#ffdb8b}.meta,.note,summary{font-size:12px;color:#d1e1d8}.hero{min-height:clamp(340px,65vh,690px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;position:relative;overflow:hidden}.label{letter-spacing:4px;font-weight:700;font-size:12px;color:#ffdf9b;margin-bottom:14px}.pattern{font-size:clamp(38px,11cqw,144px);font-weight:950;line-height:.99;letter-spacing:-.045em;color:#ffe09a;text-wrap:balance;overflow-wrap:break-word;max-width:100%;margin:8px 0 20px}.count{font-size:clamp(100px,28cqw,240px);animation:pulse .45s ease-out}.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:clamp(5px,1.3cqw,16px);width:100%;margin:10px 0}.pc{position:relative;flex:none;width:clamp(44px,9cqw,115px);aspect-ratio:5/7;border-radius:8px;background:#fffdf5;color:#17241f;box-shadow:0 5px 12px #0005;font-weight:850;animation:flip .5s both;animation-delay:var(--delay,0ms)}.red{color:#c51d3a}.corner,.bottom{position:absolute;left:9%;top:7%;font-size:clamp(11px,2.7cqw,24px);line-height:1}.bottom{left:auto;top:auto;right:9%;bottom:7%;transform:rotate(180deg)}.suit{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(23px,5.3cqw,58px)}.back{background:repeating-linear-gradient(45deg,#153f56 0 5px,#225b72 5px 10px);border:4px solid #f8e0a3;color:#f8e0a3;display:grid;place-items:center;font-size:22px;animation:none}.symbols{color:#ffdb8b;font-size:clamp(45px,13cqw,100px)}button,select{font:inherit;color:white;background:#ffffff13;border:1px solid #ffffff40;border-radius:9px;padding:10px 13px;cursor:pointer}button{font-weight:750}button:disabled,select:disabled{opacity:.4;cursor:default}select option{background:#164530;color:white}.gold{background:#f5d58e;color:#1a3527;border:0;width:100%;font-size:17px;padding:14px}.controls{justify-content:center;margin:10px 0}.track{height:4px;background:#ffffff25;overflow:hidden;border-radius:5px;margin:10px 0}.fill{height:100%;background:#f5d58e}.timer{color:#ffe09a;font-variant-numeric:tabular-nums;font-size:13px}details{text-align:left;margin-top:15px;border-top:1px solid #ffffff25;padding-top:12px}summary{cursor:pointer}.history{max-height:250px;overflow:auto}.hr{padding:10px;border-bottom:1px solid #ffffff20;font-size:13px}.reset{border:0;background:none;color:#c4d9ce;font-size:12px;margin-top:12px}.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti i{position:absolute;top:-12%;width:8px;height:15px;background:var(--c);left:var(--x);animation:fall 2.4s var(--d) both}@keyframes fall{to{transform:translateY(75vh) rotate(620deg);opacity:0}}@keyframes flip{from{opacity:0;transform:rotateY(90deg) translateY(12px)}to{opacity:1;transform:none}}@keyframes pulse{from{transform:scale(.65);opacity:.3}to{transform:scale(1);opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}.confetti{display:none}}
+
+/* Big-screen card stage: maximize the playing cards, with a compact headline and controls. */
+#game{display:flex;flex-direction:column;max-width:1800px;padding:clamp(10px,2vw,24px);min-height:100dvh}
+.top{padding-bottom:8px}.track{margin:8px 0}
+.hero{flex:1;min-height:0;padding:clamp(8px,1.5vh,18px) 0;gap:8px}
+.hero .label{font-size:11px;letter-spacing:3px;margin:0}
+.hero .pattern{font-size:clamp(22px,4.8cqw,58px);line-height:1.08;margin:0;letter-spacing:-.02em}
+.hero.ready .pattern{font-size:clamp(38px,9cqw,110px);margin:12px 0}
+.hero.revealing .count{font-size:clamp(46px,9vh,104px);line-height:.95}
+.hero.revealing .tease{font-size:clamp(17px,3.4cqw,38px);margin:0}
+.cards{--cols:5;--card-gap:clamp(6px,1.1cqw,16px);--card-max:clamp(58px,calc((100dvh - 350px)*.34),280px);gap:var(--card-gap);width:min(100%,calc(var(--cols)*var(--card-max) + (var(--cols) - 1)*var(--card-gap)));margin:4px auto;align-items:center;justify-content:center}
+.cards[data-count="8"]{--cols:4}
+.cards[data-count="1"],.cards[data-count="2"]{--cols:1}
+.cards[data-count="3"],.cards[data-count="4"]{--cols:2}
+.cards[data-count="5"],.cards[data-count="6"]{--cols:3}
+.cards[data-count="7"]{--cols:4}
+.revealing .cards{--card-max:clamp(48px,calc((100dvh - 370px)*.34),250px)}
+.pc{container-type:inline-size;width:calc((100% - (var(--cols) - 1)*var(--card-gap))/var(--cols));aspect-ratio:5/7;border-radius:clamp(6px,1.1cqw,15px);box-shadow:0 8px 18px #0006;isolation:isolate;overflow:hidden}
+.pc .corner,.pc .bottom{font-size:clamp(8px,15cqw,40px);font-weight:800;line-height:.95;z-index:1;white-space:nowrap}
+.pc .corner{top:6%;left:7%}.pc .bottom{bottom:6%;right:7%}
+.face-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:.93;padding-top:2%;pointer-events:none}
+.face-rank{font-size:clamp(22px,48cqw,132px);font-weight:900;letter-spacing:-.065em}
+.face-suit{font-family:Arial,"DejaVu Sans",sans-serif;font-size:clamp(23px,42cqw,118px);line-height:1.05}
+.pc.back{font-size:clamp(18px,5cqw,60px)}
+.hero .note{margin:0;font-size:clamp(10px,1.3cqw,13px)}
+.gold{padding:12px;font-size:16px}.controls{margin:8px 0;gap:7px}.controls button,.controls select{font-size:13px;padding:9px 12px}
+details{margin-top:9px;padding-top:10px}.reset{margin-top:4px;padding:7px 12px}
+@media(max-width:600px) and (orientation:portrait){
+  #game{padding:12px}.hero{gap:7px;padding:10px 0}.hero .pattern{font-size:clamp(21px,6.4cqw,34px)}
+  .cards{--cols:3;--card-max:clamp(57px,calc((100dvh - 245px)*.225),156px);--card-gap:7px}
+  .cards[data-count="8"]{--cols:3}.cards[data-count="10"]{--cols:4}
+  .revealing .cards{--card-max:clamp(48px,calc((100dvh - 315px)*.225),130px)}
+  .hero.revealing .count{font-size:clamp(40px,8vh,70px)}
+  .controls button,.controls select{padding:9px 9px;font-size:12px}
+}
+@media(max-height:600px) and (orientation:landscape){
+  #game{padding:8px 12px}.hero{gap:5px;padding:6px 0}.hero .pattern{font-size:clamp(18px,4cqw,34px)}
+  .cards{--card-max:clamp(38px,calc((100dvh - 215px)*.34),140px);--card-gap:6px}
+  .revealing .cards{--card-max:clamp(34px,calc((100dvh - 270px)*.34),120px)}
+  .gold{padding:8px}.controls{margin:5px 0}.controls button,.controls select{padding:6px 9px}.reset{padding:4px 10px}
+}
+
+@media(max-height:740px) and (max-width:600px) and (orientation:portrait){
+  .cards{--card-max:clamp(54px,calc((100dvh - 285px)*.225),156px)}
+  .revealing .cards{--card-max:clamp(46px,calc((100dvh - 330px)*.225),130px)}
+}
+@media(max-height:440px) and (orientation:landscape){
+  .cards{--cols:10;--card-max:clamp(40px,calc((100dvh - 190px)*.65),170px)}
+  .cards[data-count="8"]{--cols:8}.cards[data-count="9"]{--cols:9}
+  .revealing .cards{--card-max:clamp(36px,calc((100dvh - 230px)*.65),145px)}
+  .hero .label{letter-spacing:2px}.hero .note{font-size:10px}
+}
+
+/* Compact personalized party header; the playing cards remain the largest elements. */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"brand party round";align-items:center;gap:8px 14px}
+.top .brand{grid-area:brand;justify-self:start}.top .meta{grid-area:round;justify-self:end;white-space:nowrap}
+.party-title{grid-area:party;margin:0;text-align:center;font-weight:850;color:#ffe09a;font-size:clamp(16px,2.55cqw,30px);line-height:1.15;letter-spacing:.01em;text-wrap:balance}
+@media(max-width:700px){.top{grid-template-columns:1fr 1fr;grid-template-areas:"party party" "brand round";gap:6px 8px}.party-title{font-size:clamp(15px,4.8cqw,25px)}}
+
+/* Enlarge smaller selections, reserving two rows for crowded draws. */
+@media(min-width:601px),(orientation:landscape){
+.cards[data-count="1"],.cards[data-count="2"],.cards[data-count="3"],.cards[data-count="4"],.cards[data-count="5"]{--card-max:clamp(64px,calc((100dvh - 320px)*.65),410px)}
+.cards[data-count="2"]{--cols:2}.cards[data-count="3"]{--cols:3}.cards[data-count="4"]{--cols:4}.cards[data-count="5"]{--cols:5}
+.revealing .cards[data-count="1"],.revealing .cards[data-count="2"],.revealing .cards[data-count="3"],.revealing .cards[data-count="4"],.revealing .cards[data-count="5"]{--card-max:clamp(48px,calc((100dvh - 370px)*.6),340px)}
+}
+@media(max-width:600px) and (orientation:portrait){
+.cards[data-count="1"],.cards[data-count="2"],.cards[data-count="3"]{--card-max:clamp(70px,calc((100dvh - 290px)*.6),230px)}
+.cards[data-count="2"]{--cols:2}.cards[data-count="3"]{--cols:3}
+.revealing .cards[data-count="1"],.revealing .cards[data-count="2"],.revealing .cards[data-count="3"]{--card-max:clamp(56px,calc((100dvh - 335px)*.52),190px)}
+}
+
+</style><div id="game"></div><script>
+(()=>{
+const MAX_ROUNDS=50;
+const ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'], suits=['♠','♥','♣','♦'], names=['Spades','Hearts','Clubs','Diamonds'], plural=['Aces','Twos','Threes','Fours','Fives','Sixes','Sevens','Eights','Nines','Tens','Jacks','Queens','Kings'], singular=['Ace','2','3','4','5','6','7','8','9','10','Jack','Queen','King'];
+const deck=suits.flatMap((s,si)=>ranks.map((r,i)=>({id:r+s,r,s,si,v:i+1,red:si%2===1}))), patterns=[];
+const keyOf=cards=>cards.map(c=>c.id).sort().join('|');
+const registered=new Set();
+function add(name,test,range=false,tease='A surprise pattern…'){const cards=deck.filter(test);const key=keyOf(cards);if(cards.length&&cards.length<=10&&!registered.has(key)){registered.add(key);patterns.push({name,cards,range,tease,key})}}
+for(let a=2;a<=9;a++)for(let b=a+1;b<=10;b++){add(`Cards ${a}–${b}`,c=>c.v>=a&&c.v<=b,true,'A number range…');for(const red of [true,false]){let color=red?'Red':'Black';add(`${color} cards ${a}–${b}`,c=>c.red===red&&c.v>=a&&c.v<=b,true,`${color} cards…`)}suits.forEach((s,i)=>add(`${names[i]} ${a}–${b}`,c=>c.s===s&&c.v>=a&&c.v<=b,true,`${names[i]}…`))}
+for(const red of [true,false]){let color=red?'Red':'Black';add(`${color} face cards`,c=>c.red===red&&c.v>=11,false,`${color} cards…`);for(const parity of [0,1])add(`${color} ${parity?'odd':'even'} cards`,c=>c.red===red&&c.v>=2&&c.v<=10&&c.v%2===parity,false,`${color} cards…`)}
+suits.forEach((s,i)=>{add(`${names[i]} face cards`,c=>c.s===s&&c.v>=11,false,`${names[i]}…`);for(const parity of [0,1])add(`${parity?'Odd':'Even'} ${names[i]}`,c=>c.s===s&&c.v>=2&&c.v<=10&&c.v%2===parity,false,`${names[i]}…`)});ranks.forEach((r,i)=>{add(`All ${plural[i]}`,c=>c.r===r);add(`Red ${plural[i]}`,c=>c.r===r&&c.red,false,'Red cards…');add(`Black ${plural[i]}`,c=>c.r===r&&!c.red,false,'Black cards…')});add('Kings and Queens',c=>c.v>=12);
+function rand(n){if(n<=0)throw Error('Empty random pool');let a=new Uint32Array(1),lim=4294967296-4294967296%n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+// Additional complete ranges across two suits (other than the existing red/black combinations).
+for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)if(i%2!==j%2){
+for(let a=2;a<=9;a++)for(let b=a+1;b<=10;b++)add(`${names[i]} & ${names[j]} ${a}–${b}`,c=>(c.si===i||c.si===j)&&c.v>=a&&c.v<=b,true,`${names[i]} & ${names[j]}…`);
+}
+// More ranges in a single suit, including Ace and face-card endpoints.
+for(let si=0;si<4;si++)for(let a=1;a<=12;a++)for(let b=a+1;b<=13;b++){
+if(a>=2&&b<=10)continue;
+add(`${names[si]} ${ranks[a-1]}–${ranks[b-1]}`,c=>c.si===si&&c.v>=a&&c.v<=b,true,`${names[si]}…`);
+}
+// Exact two-rank combinations and unique individual-card selections.
+for(let i=0;i<13;i++)for(let j=i+1;j<13;j++)add(`${plural[i]} and ${plural[j]}`,c=>c.v===i+1||c.v===j+1);
+for(const c of deck)add(`${singular[c.v-1]} of ${names[c.si]}`,x=>x.id===c.id,false,`${names[c.si]}…`);
+// Shuffle complete suit groups so pure random streaks do not dominate the game.
+const maskOf=cards=>cards.reduce((m,c)=>m|(1<<c.si),0);
+// Include additional exact odd/even and high-card patterns for mixed suit pairs.
+for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+const pair=`${names[i]} & ${names[j]}`;
+const match=c=>c.si===i||c.si===j;
+for(const parity of [0,1])add(`${pair}: ${parity?'odd':'even'} numbers`,c=>match(c)&&c.v>=2&&c.v<=10&&c.v%2===parity,false,`${pair}…`);
+add(`${pair}: Aces & face cards`,c=>match(c)&&(c.v===1||c.v>=11),false,`${pair}…`);
+add(`${pair}: Tens & face cards`,c=>match(c)&&c.v>=10,false,`${pair}…`);
+add(`${pair}: Aces, Tens & face cards`,c=>match(c)&&(c.v===1||c.v>=10),false,`${pair}…`);
+}
+// Extend the exact pattern catalog for a configurable 1–10 card minimum.
+// Ace may be high in a range; the displayed title explicitly says so.
+suits.forEach((symbol,i)=>{
+add(`${names[i]} 5–A (Ace high)`,c=>c.si===i&&(c.v>=5||c.v===1),true,`${names[i]}…`);
+// Ten-card exceptions give an ample supply of distinct single-suit non-range patterns.
+for(let a=1;a<=3;a++)for(let b=5;b<=7;b++)for(let z=11;z<=13;z++){
+const omitted=[a,b,z];add(`${names[i]} except ${omitted.map(v=>ranks[v-1]).join(', ')}`,c=>c.si===i&&!omitted.includes(c.v),false,`${names[i]}…`);
+}
+});
+// Complete five-rank ranges across any pair of suits, including face cards.
+for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(let a=1;a<=9;a++){
+const scope=names[i]+' & '+names[j];
+add(`${scope} ${ranks[a-1]}–${ranks[a+3]}`,c=>(c.si===i||c.si===j)&&c.v>=a&&c.v<=a+4,true,`${scope}…`);
+}
+// Ensure every pair also has enough distinct ten-card non-range patterns
+// when the host raises the minimum partway through the game.
+for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+const scope=names[i]+' & '+names[j];
+for(const values of [[1,3,5,7,9],[1,4,7,10,13],[1,2,3,12,13],[1,5,9,11,13],[2,3,4,11,12],[1,3,5,11,13],[2,5,8,11,13],[2,4,7,9,12],[1,4,6,8,12],[3,5,7,10,12]]){
+add(`${scope}: ${values.map(v=>ranks[v-1]).join(', ')}`,c=>(c.si===i||c.si===j)&&values.includes(c.v),false,`${scope}…`);
+}
+}
+// Four-suit rounds with ten cards: two complete ranks plus two from a third rank.
+// All labels specify the entire selection; these are not silently truncated ranges.
+for(let a=1;a<=11;a++)for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+const scope=i%2===j%2?(i%2===1?'Red':'Black'):`${names[i]} & ${names[j]}`;
+add(`All ${ranks[a-1]}–${ranks[a]} + ${scope} ${ranks[a+1]}`,c=>c.v===a||c.v===a+1||(c.v===a+2&&(c.si===i||c.si===j)),true,'A number range…');
+}
+for(let a=1;a<=12;a++)for(let b=a+1;b<=13;b++){
+// Use either of two colors for a third distinct rank, keeping the full card list exact.
+const extraRank=[1,7,13].find(v=>v!==a&&v!==b);
+for(const red of [true,false])add(`All ${plural[a-1]} & ${plural[b-1]} + ${red?'Red':'Black'} ${plural[extraRank-1]}`,c=>c.v===a||c.v===b||(c.v===extraRank&&c.red===red),false,'A surprise pattern…');
+}
+const eligible=patterns.map(p=>({...p,mask:maskOf(p.cards)}));
+// Choose a random available size first, then an exact pattern of that size.
+// This makes lower minimum settings meaningfully reduce the number of winning cards.
+function samplePattern(bucket){const sizes=[...new Set(bucket.map(p=>p.cards.length))];const size=sizes[rand(sizes.length)];const options=bucket.filter(p=>p.cards.length===size);const selected=options[rand(options.length)];bucket.splice(bucket.indexOf(selected),1);return selected;}
+function makeBuckets(used,minimum){const buckets=new Map();for(const p of eligible){if(p.cards.length<minimum||used.has(p.key))continue;const k=`${p.mask}:${p.range}`;if(!buckets.has(k))buckets.set(k,[]);buckets.get(k).push(p)}return buckets;}
+function reselectPlan(plan,used,minimum){const buckets=makeBuckets(used,minimum);return plan.map(p=>{const bucket=buckets.get(`${p.mask}:${p.range}`);if(!bucket?.length)throw Error('Unable to satisfy minimum winning cards');return samplePattern(bucket)})}
+
+function shuffle(items){const a=items.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+// Each ten-round group contains four single-suit, four two-suit and two all-suit draws.
+// Every suit appears exactly five times in the group. Across group boundaries,
+// no suit appears in more than six of any ten consecutive rounds or four in a row.
+function validOrder(order,previous){
+const windows=previous.slice(-9).concat(order);
+for(let end=0;end<windows.length;end++)for(const bit of [1,2,4,8]){
+if(end>=3&&windows.slice(end-3,end+1).every(m=>m&bit))return false;
+if(end>=9){const n=windows.slice(end-9,end+1).filter(m=>m&bit).length;if(n<4||n>6)return false}
+}
+// Keep each group's end/start compatible with a repeated suit layout if required.
+const boundary=order.slice(-3).concat(order.slice(0,3));
+for(let i=0;i<=boundary.length-4;i++)for(const bit of [1,2,4,8])if(boundary.slice(i,i+4).every(m=>m&bit))return false;
+return true;
+}
+function planBlock(used,history,minimum=minCards){
+const prior=history.map(p=>maskOf(p.cards));
+let order=null;
+for(let attempt=0;attempt<500&&!order;attempt++){
+const cycle=shuffle([1,2,4,8]);
+const slots=shuffle([1,2,4,8,15,15,...cycle.map((m,i)=>m|cycle[(i+1)%4])]);
+if(validOrder(slots,prior))order=slots;
+}
+if(!order){
+// The prior group's cyclic boundary was checked; repeat only the suit layout,
+// with fresh, independently randomized card patterns, if a valid shuffle is rare.
+order=prior.slice(-10);
+if(order.length!==10||!validOrder(order,prior))throw Error('Unable to generate balanced round order');
+}
+const buckets=makeBuckets(used,minimum);
+// Randomly locate two non-range draws; the other eight are ranges.
+// Verify there are enough distinct unused patterns in every selected group.
+const assignments=[];
+for(let a=0;a<10;a++)for(let b=a+1;b<10;b++){
+const counts=new Map();for(let i=0;i<10;i++){const k=`${order[i]}:${i!==a&&i!==b}`;counts.set(k,(counts.get(k)||0)+1)}
+if([...counts].every(([k,n])=>(buckets.get(k)?.length||0)>=n))assignments.push([a,b]);
+}
+if(!assignments.length)throw Error('Unable to generate unique balanced patterns');
+const [a,b]=assignments[rand(assignments.length)];
+return order.map((mask,i)=>{const bucket=buckets.get(`${mask}:${i!==a&&i!==b}`);return samplePattern(bucket)});
+}
+function choose(used,history){
+if(!planned.length)planned=planBlock(used,history);
+return planned.shift();
+}
+let minCards=8,planned=[],used=new Set(),history=[],current=null,pending=null,auto=false,sound=false,audio=null,seconds=30,phase='ready',revealAt=0,nextAt=0,remaining=0,extra=0,lastFrame='',resetAsk=false;const root=document.getElementById('game');
+function tone(f,d=.12,offset=0){if(!sound||!audio||audio.state!=='running')return;try{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+offset;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+function special(n){return n===MAX_ROUNDS?'FINAL ROUND':n%10===0?'BONUS ROUND':''}function duration(n){return special(n)?Math.max(45,seconds):seconds}function countdown(n){return special(n)?5:3}
+function begin(){if(phase==='reveal'||history.length>=MAX_ROUNDS)return;resetAsk=false;let p=choose(used,history);pending={...p,round:history.length+1};phase='reveal';extra=0;revealAt=Date.now()+countdown(pending.round)*1000;nextAt=0;lastFrame='';render()}
+function finish(){current=pending;pending=null;used.add(current.key);history.push(current);phase='shown';remaining=(duration(current.round)-countdown(current.round)+extra)*1000;if(history.length===MAX_ROUNDS)auto=false;nextAt=auto?Date.now()+remaining:0;[523,659,784].forEach((f,i)=>tone(f,.26,i*.09));render()}
+function toggleAuto(){resetAsk=false;if(auto){if(phase==='shown')remaining=Math.max(0,nextAt-Date.now());auto=false;nextAt=0;render()}else{if(history.length>=MAX_ROUNDS)return;auto=true;if(phase==='ready')begin();else{if(phase==='shown')nextAt=Date.now()+Math.max(1000,remaining);render()}}}
+function tick(){if(!root.isConnected){clearInterval(clock);return}if(phase==='reveal'){let left=Math.ceil((revealAt-Date.now())/1000);if(left<=0){finish();return}let key=String(left);if(key!==lastFrame){lastFrame=key;tone(220+(countdown(pending.round)-left)*65,.15);drawHero()}}else if(auto&&phase==='shown'){if(Date.now()>=nextAt){begin();return}let t=document.getElementById('timer');if(t)t.textContent=`Next round in ${Math.ceil((nextAt-Date.now())/1000)} seconds`}}
+function card(c,i){return `<div class="pc ${c.red?'red':''}" style="--delay:${i*45}ms" role="img" aria-label="${c.r} of ${names[c.si]}"><div class="corner" aria-hidden="true">${c.r}<br>${c.s}</div><div class="face-center" aria-hidden="true"><div class="face-rank">${c.r}</div><div class="face-suit">${c.s}</div></div><div class="bottom" aria-hidden="true">${c.r}<br>${c.s}</div></div>`}
+function confetti(){return '<div class="confetti" aria-hidden="true">'+Array.from({length:30},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%7)*.08}s;--c:${['#ffdd83','#ffffff','#e68a53','#92d7bb'][i%4]}"></i>`).join('')+'</div>'}
+function drawHero(){let h=document.getElementById('hero');if(!h)return;h.classList.toggle('ready',phase==='ready');h.classList.toggle('revealing',phase==='reveal');if(phase==='reveal'){let left=Math.max(1,Math.ceil((revealAt-Date.now())/1000));h.innerHTML=`<div class="label">${special(pending.round)||'GET READY'} · REVEALING</div><div class="pattern count">${left}</div><div class="pattern tease">${left<=2?pending.tease:'Check your cards!'}</div><div class="cards" data-count="${pending.cards.length}">${pending.cards.map(()=>'<div class="pc back">♠</div>').join('')}</div><div class="note">Wait for the complete winning pattern.</div>`}else if(current){h.innerHTML=`${special(current.round)?confetti():''}<div class="label">${special(current.round)?special(current.round)+' · ':''}WINNING PATTERN</div><div class="pattern">${current.name}</div><div class="cards" data-count="${current.cards.length}">${current.cards.map(card).join('')}</div><div class="note">All displayed cards win! Cards can win again in a different pattern.</div>`}else h.innerHTML='<div class="label">25 PLAYERS · READY TO PLAY</div><div class="pattern">Feeling lucky?</div><div class="symbols">♠ ♥ ♣ ♦</div><div class="note">Everyone, pick a card! Keep it or redraw between rounds.</div>'}
+function render(){let n=pending?.round||current?.round||0,ended=history.length===MAX_ROUNDS;root.classList.toggle('special',!!n&&!!special(n));root.innerHTML=`<div class="top"><h1 class="party-title">Esteban-Vistro Christmas Party 2026</h1><span class="brand">LUCKY CARD</span><span class="meta">ROUND ${n} / ${MAX_ROUNDS}</span></div><div class="track"><div class="fill" style="width:${history.length/MAX_ROUNDS*100}%"></div></div><div class="hero" id="hero" aria-live="polite"></div><button class="gold" id="next" ${phase==='reveal'||ended?'disabled':''}>${ended?`${MAX_ROUNDS} rounds complete!`:phase==='reveal'?'Revealing…':current?'Next round ›':'Reveal winning pattern'}</button><div class="controls"><button id="auto" ${ended?'disabled':''}>${auto?'Ⅱ Pause auto-play':'▶ '+(current?'Resume auto-play':'Auto-play')}</button><button id="extra" ${!auto||ended||phase!=='shown'?'disabled':''}>+15 sec</button><button id="sound">${sound?'♪ Sound on':'♪ Sound off'}</button><select id="speed" aria-label="Regular round duration" ${auto||phase==='reveal'||ended?'disabled':''}>${[10,15,20,30,45,60,90].map(s=>`<option value="${s}" ${s===seconds?'selected':''}>${s} sec / round</option>`).join('')}</select><select id="minCards" aria-label="Minimum number of winning cards" title="Minimum number of winning cards in the next round" ${auto||phase==='reveal'||ended?'disabled':''}>${Array.from({length:10},(_,i)=>i+1).map(n=>`<option value="${n}" ${n===minCards?'selected':''}>Min ${n} ${n===1?'card':'cards'}</option>`).join('')}</select><button id="full">Full screen</button></div><div id="timer" class="timer">${ended?'Grand finale complete!':auto?(phase==='reveal'?'Revealing…':`Next round in ${Math.max(0,Math.ceil((nextAt-Date.now())/1000))} seconds`):'Manual / paused mode'}</div><div class="note">${ended?'Thanks for playing!':n===MAX_ROUNDS?'Grand finale in progress':`Next ${Math.ceil((n+1)/10)*10===MAX_ROUNDS?'final':'bonus'} round: ${Math.ceil((n+1)/10)*10}`} · ${ended?'Max 10 winning cards':`Next draw: ${minCards===10?'10 winning cards':`${minCards}–10 winning cards`}`} · Balanced suits · No repeated selections</div><details><summary>Previous rounds (${history.length-(phase==='shown'?1:0)})</summary><div class="history">${(phase==='shown'?history.slice(0,-1):history).slice().reverse().map(h=>`<div class="hr"><b>Round ${h.round} · ${h.name}</b><div class="note">${h.cards.map(c=>c.id).join('　')}</div></div>`).join('')}</div></details><button class="reset" id="reset" ${phase==='reveal'?'disabled':''}>↻ Reset entire game</button>${resetAsk?'<div class="hr">Clear all rounds?<div class="controls"><button id="yes">Reset</button><button id="no">Cancel</button></div></div>':''}`;drawHero();document.getElementById('next').onclick=begin;document.getElementById('auto').onclick=toggleAuto;document.getElementById('extra').onclick=()=>{nextAt+=15000;tick()};document.getElementById('speed').onchange=e=>{seconds=Number(e.target.value);if(current)remaining=(duration(current.round)-countdown(current.round))*1000};document.getElementById('minCards').onchange=e=>{const value=Number(e.target.value);if(auto||phase==='reveal'||ended||!Number.isInteger(value)||value<1||value>10)return;planned=reselectPlan(planned,used,value);minCards=value;render()};document.getElementById('sound').onclick=()=>{sound=!sound;if(sound){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume().catch(()=>{})}catch(e){sound=false}}document.getElementById('sound').textContent=sound?'♪ Sound on':'♪ Sound off'};document.getElementById('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});else root.requestFullscreen?.().catch(()=>{})};document.getElementById('reset').onclick=()=>{if(auto)toggleAuto();resetAsk=true;render()};if(resetAsk){document.getElementById('yes').onclick=()=>{used.clear();planned=[];history=[];current=null;pending=null;auto=false;phase='ready';nextAt=0;remaining=0;resetAsk=false;render()};document.getElementById('no').onclick=()=>{resetAsk=false;render()}}}
+const clock=setInterval(tick,100);render();
+})();
+</script></html>
